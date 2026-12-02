@@ -1,0 +1,21 @@
+<main>
+  <a routerLink="/events">← Retour aux événements</a>
+
+  @if (events.error()) {
+    <p role="alert">
+      Impossible de charger les événements.
+      <button type="button" (click)="events.reload()">Réessayer</button>
+    </p>
+  } @else if (events.isLoading()) {
+    <p>Chargement des événements…</p>
+  } @else if (event(); as selectedEvent) {
+    <h1>{{ selectedEvent.title }}</h1>
+    <app-event-card
+      [event]="selectedEvent"
+      [isFavorite]="favorites.isFavorite(selectedEvent.id)"
+      (favoriteToggled)="favorites.toggle($event)"
+    />
+  } @else {
+    <p>Événement introuvable.</p>
+  }
+</main>

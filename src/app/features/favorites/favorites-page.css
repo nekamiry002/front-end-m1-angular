@@ -1,0 +1,9 @@
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.events { display: grid; gap: 1rem; }
+.empty { text-align: center; color: #6b7280; border: 1px dashed #d1d5db; border-radius: 0.75rem; padding: 2rem; }

@@ -1,4 +1,4 @@
-﻿main {
+main {
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem 1rem;
@@ -25,6 +25,9 @@ select {
   color: #4b5563;
   margin-bottom: 1rem;
 }
+
+.events { display: grid; gap: 1rem; }
+.empty { text-align: center; color: #6b7280; border: 1px dashed #d1d5db; border-radius: 0.75rem; padding: 2rem; }
 
 @media (max-width: 600px) {
   .controls { grid-template-columns: 1fr; }

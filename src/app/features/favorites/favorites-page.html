@@ -1,0 +1,24 @@
+<main>
+  <h1>Mes favoris</h1>
+
+  @if (events.error()) {
+    <p role="alert">
+      Impossible de charger les événements.
+      <button type="button" (click)="events.reload()">Réessayer</button>
+    </p>
+  } @else if (events.isLoading()) {
+    <p>Chargement des favoris…</p>
+  } @else {
+    <div class="events">
+      @for (event of favorites.favoriteEvents(); track event.id) {
+        <app-event-card
+          [event]="event"
+          [isFavorite]="true"
+          (favoriteToggled)="favorites.toggle($event)"
+        />
+      } @empty {
+        <p class="empty">Aucun favori pour le moment.</p>
+      }
+    </div>
+  }
+</main>

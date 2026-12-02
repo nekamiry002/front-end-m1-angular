@@ -1,0 +1,46 @@
+<main>
+  <h1>Événements du Campus</h1>
+
+  @if (events.error()) {
+    <p role="alert">
+      Impossible de charger les événements.
+      <button type="button" (click)="events.reload()">Réessayer</button>
+    </p>
+  } @else if (events.isLoading()) {
+    <p>Chargement des événements…</p>
+  } @else {
+    <section class="controls">
+      <app-search-bar
+        [query]="query()"
+        (queryChange)="onSearch($event)"
+      />
+
+      <select
+        #categorySelect
+        [value]="category()"
+        (change)="onCategoryChange(categorySelect.value)"
+        aria-label="Filtrer par catégorie"
+      >
+        <option value="all">Toutes les catégories</option>
+        <option value="conference">Conférences</option>
+        <option value="atelier">Ateliers</option>
+        <option value="sport">Sport</option>
+        <option value="soiree">Soirées</option>
+      </select>
+    </section>
+
+    <p class="count">{{ visibleEvents().length }} événement(s)</p>
+
+    <div class="events">
+      @for (event of visibleEvents(); track event.id) {
+        <app-event-card
+          [event]="event"
+          [isFavorite]="favorites.isFavorite(event.id)"
+          (favoriteToggled)="favorites.toggle($event)"
+        />
+      } @empty {
+        <p class="empty">Aucun événement ne correspond à cette recherche.</p>
+      }
+    </div>
+  }
+</main>

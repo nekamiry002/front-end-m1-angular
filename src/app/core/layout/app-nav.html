@@ -1,0 +1,13 @@
+<header>
+  <nav aria-label="Menu principal">
+    <a routerLink="/events" routerLinkActive="active" ariaCurrentWhenActive="page">
+      Événements
+    </a>
+    <a routerLink="/favorites" routerLinkActive="active" ariaCurrentWhenActive="page">
+      Favoris
+      @if (favorites.count() !== null) {
+        ({{ favorites.count() }})
+      }
+    </a>
+  </nav>
+</header>
